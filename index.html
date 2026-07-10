@@ -10,276 +10,255 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --sky-top: #0b1220;
-    --sky-bottom: #1b2a4a;
-    --paper: #f3efe4;
-    --ink: #12151c;
-    --dusk: #ffb37b;
-    --line: rgba(243, 239, 228, 0.18);
+    --sky-top: #08111f;
+    --sky-bottom: #203552;
+    --paper: #f6f0e4;
+    --muted: rgba(246, 240, 228, 0.66);
+    --faint: rgba(246, 240, 228, 0.42);
+    --dusk: #ffb77d;
+    --dusk-bright: #ffd0aa;
+    --line: rgba(246, 240, 228, 0.15);
+    --surface: rgba(7, 14, 26, 0.92);
+    --surface-strong: rgba(5, 11, 21, 0.97);
+    --scrim: rgba(5, 11, 21, 0.86);
     --mono: 'IBM Plex Mono', monospace;
     --display: 'Fraunces', serif;
+    --content: 1120px;
   }
 
   * { box-sizing: border-box; }
 
-  html, body {
+  html { scroll-behavior: smooth; }
+
+  body {
     margin: 0;
-    padding: 0;
+    min-width: 320px;
     background: var(--sky-top);
     color: var(--paper);
     font-family: var(--mono);
-    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
   }
 
-  #background-clouds {
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 74% 8%, rgba(255, 183, 125, 0.12), transparent 30rem),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: auto, 72px 72px, 72px 72px;
+    mask-image: linear-gradient(to bottom, black, transparent 78%);
+  }
+
+  #sky-gradient, #background-clouds {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none;
     z-index: 0;
   }
 
-  #sky-gradient {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
-  }
+  #sky-gradient { background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom)); }
+  #background-clouds { pointer-events: none; }
 
-  header, section, .foot {
-    position: relative;
-    z-index: 1;
-  }
+  header, main, .foot { position: relative; z-index: 1; }
 
   header {
-    padding: 6rem 1.5rem 4rem;
-    max-width: 780px;
+    width: min(var(--content), calc(100% - 3rem));
+    min-height: 74vh;
     margin: 0 auto;
-    text-align: left;
+    padding: 7rem 0 5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, .55fr);
+    gap: clamp(3rem, 8vw, 7rem);
+    align-items: center;
   }
 
-  header::before {
-    content: '';
-    position: absolute;
-    inset: -2rem -1.5rem;
-    background: linear-gradient(180deg, rgba(6, 10, 18, 0.72) 0%, rgba(6, 10, 18, 0.58) 55%, rgba(6, 10, 18, 0.28) 100%);
-    z-index: -1;
-    border-radius: 0 0 12px 12px;
+  .hero-copy {
+    max-width: 760px;
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    border: 1px solid rgba(246, 240, 228, 0.12);
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(5, 11, 21, 0.94), rgba(8, 17, 31, 0.84));
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.34);
+    backdrop-filter: blur(18px) saturate(115%);
   }
 
   .eyebrow {
-    font-size: 0.75rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--dusk);
-    margin-bottom: 1.25rem;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: .7rem;
+    margin-bottom: 1.4rem;
+    color: var(--dusk);
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
   }
 
-  .eyebrow::before {
-    content: '';
-    width: 24px;
-    height: 1px;
-    background: var(--dusk);
-    display: inline-block;
-  }
+  .eyebrow::before { content: ''; width: 30px; height: 1px; background: currentColor; }
 
   h1 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(2.4rem, 6vw, 4.2rem);
-    line-height: 1.05;
-    margin: 0 0 1.5rem;
-    letter-spacing: -0.01em;
+    margin: 0 0 1.65rem;
+    max-width: 12ch;
     color: #fffdf8;
-    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+    font-family: var(--display);
+    font-size: clamp(3.3rem, 7.2vw, 6.8rem);
+    font-weight: 600;
+    letter-spacing: -.045em;
+    line-height: .93;
+    text-wrap: balance;
+    text-shadow: 0 18px 48px rgba(0,0,0,.28);
   }
 
-  h1 em {
-    font-style: italic;
-    font-weight: 500;
-    color: var(--dusk);
-  }
+  h1 em { color: var(--dusk); font-weight: 500; }
 
   .lede {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: rgba(243, 239, 228, 0.82);
-    max-width: 56ch;
-    margin: 0 0 2.5rem;
+    max-width: 64ch;
+    margin: 0 0 2.2rem;
+    color: rgba(246,240,228,.78);
+    font-size: clamp(.96rem, 1.6vw, 1.08rem);
+    line-height: 1.75;
   }
 
-  .cta-row {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    align-items: center;
-  }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
 
   .btn {
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    padding: 0.85rem 1.4rem;
-    border-radius: 3px;
-    text-decoration: none;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: .78rem 1.1rem;
     border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255,255,255,.025);
     color: var(--paper);
-    transition: border-color 0.2s ease, background 0.2s ease;
+    font: 500 .78rem/1 var(--mono);
+    text-decoration: none;
     cursor: pointer;
-    background: transparent;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease;
   }
 
-  .btn:hover, .btn:focus-visible {
-    border-color: var(--dusk);
-    background: rgba(255, 179, 123, 0.08);
+  .btn:hover { transform: translateY(-2px); border-color: rgba(255,183,125,.7); background: rgba(255,183,125,.08); }
+  .btn.primary { border-color: var(--dusk); background: var(--dusk); color: #211408; }
+  .btn.primary:hover { background: var(--dusk-bright); }
+  :focus-visible { outline: 2px solid var(--dusk); outline-offset: 3px; }
+
+  .hero-card {
+    padding: 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(7,14,26,.96), rgba(5,11,21,.92));
+    box-shadow: 0 24px 80px rgba(0,0,0,.2);
+    backdrop-filter: blur(14px);
   }
 
-  .btn.primary {
-    background: var(--dusk);
-    color: #1b1204;
-    border-color: var(--dusk);
-    font-weight: 500;
+  .hero-card-label { color: var(--faint); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+  .hero-card pre { margin: .8rem 0 0; border: 0; background: var(--surface-strong); }
+
+  #status-line {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    margin-top: 1.35rem;
+    color: var(--muted);
+    font-size: .7rem;
   }
 
-  .btn.primary:hover, .btn.primary:focus-visible {
-    background: #ffc596;
+  .status-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: #7fe0a0; box-shadow: 0 0 10px #7fe0a0; }
+  .status-dot.err { background: #ff8a7f; box-shadow: 0 0 10px #ff8a7f; }
+
+  main {
+    padding: 4rem 0 6rem;
+    background: linear-gradient(180deg, rgba(5,11,21,.90), rgba(5,11,21,.97));
+    border-top: 1px solid rgba(246,240,228,.10);
+    box-shadow: 0 -30px 80px rgba(0,0,0,.20);
   }
 
-  :focus-visible {
-    outline: 2px solid var(--dusk);
-    outline-offset: 2px;
+  section { width: min(var(--content), calc(100% - 3rem)); margin: 0 auto; }
+
+  .section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin: 0 0 1.4rem;
+    padding: 1.35rem 1.5rem;
+    border: 1px solid rgba(246,240,228,.10);
+    border-radius: 16px;
+    background: rgba(7,14,26,.88);
   }
 
-  section {
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 0 1.5rem 5rem;
-  }
+  .section-kicker { color: var(--dusk); font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; }
+  .section-heading h2 { margin: .35rem 0 0; font: 600 clamp(1.8rem, 4vw, 3rem)/1.05 var(--display); letter-spacing: -.025em; }
+  .section-heading p { max-width: 44ch; margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.65; }
 
   .panel {
     border: 1px solid var(--line);
-    border-radius: 6px;
-    background: rgba(11, 18, 32, 0.55);
-    backdrop-filter: blur(6px);
-    padding: 1.75rem 1.75rem 2rem;
+    border-radius: 18px;
+    background: var(--surface-strong);
+    box-shadow: 0 24px 70px rgba(0,0,0,.16);
+    backdrop-filter: blur(14px);
   }
 
-  .panel h2 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.3rem;
-    margin: 0 0 0.35rem;
-  }
+  .control-panel { padding: clamp(1.2rem, 3vw, 2rem); }
+  .controls { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--line); }
+  .control { min-height: 148px; padding: 1.1rem; background: rgba(8,17,31,.88); }
+  .control label { display: block; min-height: 2.2em; margin-bottom: .8rem; color: var(--dusk); font-size: .67rem; letter-spacing: .09em; line-height: 1.45; text-transform: uppercase; }
+  .control input[type='range'] { width: 100%; accent-color: var(--dusk); }
+  .control input[type='text'] { width: 100%; padding: .65rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.05); color: var(--paper); font: .82rem var(--mono); }
+  .control .val { margin-top: .55rem; color: var(--faint); font-size: .68rem; line-height: 1.45; }
+  .control .row { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+  .control .row .btn { width: 100%; padding-inline: .5rem; border-radius: 8px; }
 
-  .panel .sub {
-    font-size: 0.8rem;
-    color: rgba(243, 239, 228, 0.55);
-    margin: 0 0 1.5rem;
-  }
+  .grid-two { display: grid; grid-template-columns: minmax(220px,.72fr) minmax(0,1.28fr); gap: 1rem; margin-top: 1rem; }
+  .code-panel { min-width: 0; overflow: hidden; }
+  .panel-head { padding: 1.25rem 1.35rem 0; }
+  .panel h3 { margin: 0 0 .3rem; font: 600 1.25rem/1.2 var(--display); }
+  .panel .sub { margin: 0; color: var(--faint); font-size: .72rem; line-height: 1.5; }
 
-  .controls {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .control label {
-    display: block;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--dusk);
-    margin-bottom: 0.6rem;
-  }
-
-  .control input[type="range"] {
-    width: 100%;
-    accent-color: var(--dusk);
-  }
-
-  .control .val {
-    font-size: 0.78rem;
-    color: rgba(243, 239, 228, 0.6);
-    margin-top: 0.4rem;
-  }
-
-  .control input[type="text"] {
-    width: 100%;
-    background: rgba(243, 239, 228, 0.06);
-    border: 1px solid var(--line);
-    color: var(--paper);
-    font-family: var(--mono);
-    font-size: 0.85rem;
-    padding: 0.5rem 0.6rem;
-    border-radius: 3px;
-  }
-
-  .control .row {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .control .row button {
-    flex: 1;
-  }
-
-  pre {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    line-height: 1.6;
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    padding: 1.25rem;
-    overflow-x: auto;
-    color: #cfe6ff;
-  }
-
-  .grid-two {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    margin-top: 2rem;
-  }
-
-  @media (min-width: 720px) {
-    .grid-two { grid-template-columns: 1fr 1fr; }
-  }
+  pre { margin: 1rem; padding: 1.1rem; overflow-x: auto; border: 1px solid rgba(255,255,255,.08); border-radius: 11px; background: rgba(0,0,0,.34); color: #d8eaff; font: .75rem/1.7 var(--mono); tab-size: 2; }
+  code { font-family: var(--mono); }
 
   .foot {
-    max-width: 780px;
+    width: min(var(--content), calc(100% - 3rem));
     margin: 0 auto;
-    padding: 2rem 1.5rem 5rem;
-    font-size: 0.78rem;
-    color: rgba(243, 239, 228, 0.45);
+    padding: 2rem 0 4rem;
+    border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 1rem;
-    border-top: 1px solid var(--line);
+    color: rgba(246,240,228,.68);
+    font-size: .72rem;
+    text-shadow: 0 1px 8px rgba(0,0,0,.35);
+  }
+  .foot a { color: rgba(246,240,228,.86); text-decoration-color: rgba(255,255,255,.2); text-underline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    header { grid-template-columns: 1fr; min-height: auto; padding-top: 5rem; }
+    .hero-card { display: none; }
+    .controls { grid-template-columns: repeat(2, minmax(0,1fr)); }
   }
 
-  .foot a { color: rgba(243, 239, 228, 0.7); }
-
-  .status-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #7fe0a0;
-    margin-right: 0.4rem;
-    box-shadow: 0 0 6px #7fe0a0;
+  @media (max-width: 640px) {
+    header, section, .foot { width: min(100% - 2rem, var(--content)); }
+    header { padding: 3.5rem 0 3rem; }
+    .hero-copy { padding: 1.25rem; border-radius: 16px; }
+    h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+    .cta-row { align-items: stretch; }
+    .cta-row .btn { width: 100%; }
+    .section-heading { align-items: start; flex-direction: column; gap: .8rem; }
+    .controls, .grid-two { grid-template-columns: 1fr; }
+    .control { min-height: auto; }
+    main { padding-bottom: 4rem; }
   }
 
-  .status-dot.err { background: #ff8a7f; box-shadow: 0 0 6px #ff8a7f; }
-
-  #status-line {
-    font-size: 0.75rem;
-    color: rgba(243, 239, 228, 0.55);
-    margin-top: 2.5rem;
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
   }
 </style>
 </head>
@@ -289,58 +268,77 @@
 <canvas id="background-clouds" aria-hidden="true"></canvas>
 
 <header>
-  <div class="eyebrow">background-clouds · npm package</div>
-  <h1>A quiet sky, <em>drifting</em> behind your interface.</h1>
-  <p class="lede">
-    A single canvas. No runtime dependencies. Low-poly clouds drifting side to side,
-    with reduced-motion respected automatically. This entire page's background —
-    the clouds you're looking at right now — is the package running live, not a recording.
-  </p>
-  <div class="cta-row">
-    <a class="btn primary" href="https://www.npmjs.com/package/background-clouds">npm install background-clouds</a>
-    <a class="btn" href="https://github.com/paradise-runner/background-clouds">View source on GitHub</a>
+  <div class="hero-copy">
+    <div class="eyebrow">background-clouds · npm package</div>
+    <h1>A quiet sky, <em>drifting</em> behind your interface.</h1>
+    <p class="lede">A tiny, zero-dependency canvas background that renders low-poly clouds behind any site. Seeded, responsive, and respectful of reduced-motion settings.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://www.npmjs.com/package/background-clouds">npm install background-clouds</a>
+      <a class="btn" href="https://github.com/paradise-runner/background-clouds">View source on GitHub</a>
+    </div>
+    <div id="status-line"><span class="status-dot" id="status-dot"></span><span id="status-text">Loading package…</span></div>
   </div>
-  <div id="status-line"><span class="status-dot" id="status-dot"></span><span id="status-text">Loading package…</span></div>
+
+  <aside class="hero-card" aria-label="Quick install example">
+    <div class="hero-card-label">Quick start</div>
+    <pre>npm i background-clouds
+
+import { createCloudBackground } from "background-clouds";</pre>
+  </aside>
 </header>
 
-<section>
-  <div class="panel">
-    <h2>Play with the settings</h2>
-    <p class="sub">These controls call the real controller methods — <code>setSeed()</code>, and a live re-init for speed/opacity — against the package running above.</p>
-    <div class="controls">
-      <div class="control">
-        <label for="speed">Speed — <span id="speed-val">0.8</span></label>
-        <input type="range" id="speed" min="0" max="3" step="0.1" value="0.8" />
+<main>
+  <section>
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">Live playground</div>
+        <h2>Tune the atmosphere.</h2>
       </div>
-      <div class="control">
-        <label for="opacity">Opacity — <span id="opacity-val">0.9</span></label>
-        <input type="range" id="opacity" min="0" max="1" step="0.05" value="0.9" />
-      </div>
-      <div class="control">
-        <label for="seed">Seed</label>
-        <input type="text" id="seed" value="my-site" />
-        <div class="val">Same seed → same cloud layout, every load.</div>
-      </div>
-      <div class="control">
-        <label>Lifecycle</label>
-        <div class="row">
-          <button class="btn" id="btn-stop">stop()</button>
-          <button class="btn" id="btn-start">start()</button>
+      <p>The controls below are connected to the package running in the background, so every change is rendered live.</p>
+    </div>
+
+    <div class="panel control-panel">
+      <div class="controls">
+        <div class="control">
+          <label for="speed">Speed — <span id="speed-val">0.8</span></label>
+          <input type="range" id="speed" min="0" max="3" step="0.1" value="0.8" />
+          <div class="val">From still air to a fast-moving front.</div>
+        </div>
+        <div class="control">
+          <label for="opacity">Opacity — <span id="opacity-val">0.9</span></label>
+          <input type="range" id="opacity" min="0" max="1" step="0.05" value="0.9" />
+          <div class="val">Blend the clouds into your interface.</div>
+        </div>
+        <div class="control">
+          <label for="seed">Seed</label>
+          <input type="text" id="seed" value="my-site" />
+          <div class="val">The same seed creates the same cloud layout.</div>
+        </div>
+        <div class="control">
+          <label>Lifecycle</label>
+          <div class="row">
+            <button class="btn" id="btn-stop" type="button">stop()</button>
+            <button class="btn" id="btn-start" type="button">start()</button>
+          </div>
+          <div class="val">Pause or resume the animation controller.</div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="grid-two">
-    <div class="panel">
-      <h2>Install</h2>
-      <p class="sub">Zero dependencies, works with any framework.</p>
-      <pre>npm install background-clouds</pre>
-    </div>
-    <div class="panel">
-      <h2>Use</h2>
-      <p class="sub">This is exactly the code running on this page.</p>
-      <pre>import { createCloudBackground } from "background-clouds";
+    <div class="grid-two">
+      <article class="panel code-panel">
+        <div class="panel-head">
+          <h3>Install</h3>
+          <p class="sub">One package. No runtime dependencies.</p>
+        </div>
+        <pre>npm install background-clouds</pre>
+      </article>
+      <article class="panel code-panel">
+        <div class="panel-head">
+          <h3>Use</h3>
+          <p class="sub">Point it at a fixed canvas and keep the returned controller.</p>
+        </div>
+        <pre>import { createCloudBackground } from "background-clouds";
 
 const clouds = createCloudBackground({
   canvas: document.querySelector("#background-clouds"),
@@ -349,11 +347,11 @@ const clouds = createCloudBackground({
   opacity: 0.9
 });
 
-// e.g. when unmounting a route
 clouds.destroy();</pre>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <div class="foot">
   <span>background-clouds — MIT licensed</span>

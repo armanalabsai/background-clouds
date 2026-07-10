@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>background-clouds — a low-poly cloud bank for your site</title>
+<meta name="description" content="background-clouds: a lightweight, zero-dependency animated cloud background for the web." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky-top: #0b1220;
+    --sky-bottom: #1b2a4a;
+    --paper: #f3efe4;
+    --ink: #12151c;
+    --dusk: #ffb37b;
+    --line: rgba(243, 239, 228, 0.18);
+    --mono: 'IBM Plex Mono', monospace;
+    --display: 'Fraunces', serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--sky-top);
+    color: var(--paper);
+    font-family: var(--mono);
+    scroll-behavior: smooth;
+  }
+
+  #background-clouds {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #sky-gradient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+  }
+
+  header, section, .foot {
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    padding: 6rem 1.5rem 4rem;
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: -2rem -1.5rem;
+    background: linear-gradient(180deg, rgba(6, 10, 18, 0.72) 0%, rgba(6, 10, 18, 0.58) 55%, rgba(6, 10, 18, 0.28) 100%);
+    z-index: -1;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dusk);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--dusk);
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.05;
+    margin: 0 0 1.5rem;
+    letter-spacing: -0.01em;
+    color: #fffdf8;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--dusk);
+  }
+
+  .lede {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(243, 239, 228, 0.82);
+    max-width: 56ch;
+    margin: 0 0 2.5rem;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    padding: 0.85rem 1.4rem;
+    border-radius: 3px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    color: var(--paper);
+    transition: border-color 0.2s ease, background 0.2s ease;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .btn:hover, .btn:focus-visible {
+    border-color: var(--dusk);
+    background: rgba(255, 179, 123, 0.08);
+  }
+
+  .btn.primary {
+    background: var(--dusk);
+    color: #1b1204;
+    border-color: var(--dusk);
+    font-weight: 500;
+  }
+
+  .btn.primary:hover, .btn.primary:focus-visible {
+    background: #ffc596;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--dusk);
+    outline-offset: 2px;
+  }
+
+  section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 1.5rem 5rem;
+  }
+
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: rgba(11, 18, 32, 0.55);
+    backdrop-filter: blur(6px);
+    padding: 1.75rem 1.75rem 2rem;
+  }
+
+  .panel h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.3rem;
+    margin: 0 0 0.35rem;
+  }
+
+  .panel .sub {
+    font-size: 0.8rem;
+    color: rgba(243, 239, 228, 0.55);
+    margin: 0 0 1.5rem;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .control label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dusk);
+    margin-bottom: 0.6rem;
+  }
+
+  .control input[type="range"] {
+    width: 100%;
+    accent-color: var(--dusk);
+  }
+
+  .control .val {
+    font-size: 0.78rem;
+    color: rgba(243, 239, 228, 0.6);
+    margin-top: 0.4rem;
+  }
+
+  .control input[type="text"] {
+    width: 100%;
+    background: rgba(243, 239, 228, 0.06);
+    border: 1px solid var(--line);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  .control .row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .control .row button {
+    flex: 1;
+  }
+
+  pre {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1.25rem;
+    overflow-x: auto;
+    color: #cfe6ff;
+  }
+
+  .grid-two {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 720px) {
+    .grid-two { grid-template-columns: 1fr 1fr; }
+  }
+
+  .foot {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 5rem;
+    font-size: 0.78rem;
+    color: rgba(243, 239, 228, 0.45);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .foot a { color: rgba(243, 239, 228, 0.7); }
+
+  .status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7fe0a0;
+    margin-right: 0.4rem;
+    box-shadow: 0 0 6px #7fe0a0;
+  }
+
+  .status-dot.err { background: #ff8a7f; box-shadow: 0 0 6px #ff8a7f; }
+
+  #status-line {
+    font-size: 0.75rem;
+    color: rgba(243, 239, 228, 0.55);
+    margin-top: 2.5rem;
+  }
+</style>
+</head>
+<body>
+
+<div id="sky-gradient"></div>
+<canvas id="background-clouds" aria-hidden="true"></canvas>
+
+<header>
+  <div class="eyebrow">background-clouds · npm package</div>
+  <h1>A quiet sky, <em>drifting</em> behind your interface.</h1>
+  <p class="lede">
+    A single canvas. No runtime dependencies. Low-poly clouds drifting side to side,
+    with reduced-motion respected automatically. This entire page's background —
+    the clouds you're looking at right now — is the package running live, not a recording.
+  </p>
+  <div class="cta-row">
+    <a class="btn primary" href="https://www.npmjs.com/package/background-clouds">npm install background-clouds</a>
+    <a class="btn" href="https://github.com/paradise-runner/background-clouds">View source on GitHub</a>
+  </div>
+  <div id="status-line"><span class="status-dot" id="status-dot"></span><span id="status-text">Loading package…</span></div>
+</header>
+
+<section>
+  <div class="panel">
+    <h2>Play with the settings</h2>
+    <p class="sub">These controls call the real controller methods — <code>setSeed()</code>, and a live re-init for speed/opacity — against the package running above.</p>
+    <div class="controls">
+      <div class="control">
+        <label for="speed">Speed — <span id="speed-val">0.8</span></label>
+        <input type="range" id="speed" min="0" max="3" step="0.1" value="0.8" />
+      </div>
+      <div class="control">
+        <label for="opacity">Opacity — <span id="opacity-val">0.9</span></label>
+        <input type="range" id="opacity" min="0" max="1" step="0.05" value="0.9" />
+      </div>
+      <div class="control">
+        <label for="seed">Seed</label>
+        <input type="text" id="seed" value="my-site" />
+        <div class="val">Same seed → same cloud layout, every load.</div>
+      </div>
+      <div class="control">
+        <label>Lifecycle</label>
+        <div class="row">
+          <button class="btn" id="btn-stop">stop()</button>
+          <button class="btn" id="btn-start">start()</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-two">
+    <div class="panel">
+      <h2>Install</h2>
+      <p class="sub">Zero dependencies, works with any framework.</p>
+      <pre>npm install background-clouds</pre>
+    </div>
+    <div class="panel">
+      <h2>Use</h2>
+      <p class="sub">This is exactly the code running on this page.</p>
+      <pre>import { createCloudBackground } from "background-clouds";
+
+const clouds = createCloudBackground({
+  canvas: document.querySelector("#background-clouds"),
+  seed: "my-site",
+  speed: 0.8,
+  opacity: 0.9
+});
+
+// e.g. when unmounting a route
+clouds.destroy();</pre>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  <span>background-clouds — MIT licensed</span>
+  <span><a href="https://github.com/paradise-runner/background-clouds">github.com/paradise-runner/background-clouds</a></span>
+</div>
+
+<script type="module">
+  const statusDot = document.getElementById('status-dot');
+  const statusText = document.getElementById('status-text');
+
+  let clouds = null;
+  let currentOptions = {
+    canvas: document.querySelector('#background-clouds'),
+    seed: 'my-site',
+    speed: 0.8,
+    opacity: 0.9
+  };
+
+  function setStatus(msg, isError) {
+    statusText.textContent = msg;
+    statusDot.classList.toggle('err', !!isError);
+  }
+
+  const CDN_SOURCES = [
+    'https://cdn.jsdelivr.net/npm/background-clouds/+esm',
+    'https://esm.sh/background-clouds',
+    'https://unpkg.com/background-clouds?module'
+  ];
+
+  async function loadFromCdns() {
+    let lastErr = null;
+    for (const url of CDN_SOURCES) {
+      try {
+        const mod = await import(/* @vite-ignore */ url);
+        if (typeof mod.createCloudBackground === 'function') {
+          console.log('Loaded background-clouds from', url);
+          return mod;
+        }
+        lastErr = new Error(`Loaded ${url} but createCloudBackground export was missing`);
+      } catch (err) {
+        console.warn(`Failed loading from ${url}:`, err);
+        lastErr = err;
+      }
+    }
+    throw lastErr;
+  }
+
+  function sizeCanvasToViewport(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+  }
+
+  async function init() {
+    try {
+      const mod = await loadFromCdns();
+      const { createCloudBackground } = mod;
+
+      sizeCanvasToViewport(currentOptions.canvas);
+      clouds = createCloudBackground(currentOptions);
+      if (clouds && typeof clouds.resize === 'function') clouds.resize();
+      if (clouds && typeof clouds.start === 'function') clouds.start();
+      window.clouds = clouds;
+      console.log('clouds controller:', clouds);
+
+      setStatus('Running live from npm — this is the real package.');
+      wireControls(createCloudBackground);
+    } catch (err) {
+      console.error('background-clouds failed to load from every CDN tried:', err);
+      setStatus('Could not load the package. Open devtools console for the real error.', true);
+    }
+  }
+
+  function wireControls(createCloudBackground) {
+    const speedInput = document.getElementById('speed');
+    const opacityInput = document.getElementById('opacity');
+    const seedInput = document.getElementById('seed');
+    const speedVal = document.getElementById('speed-val');
+    const opacityVal = document.getElementById('opacity-val');
+    const btnStop = document.getElementById('btn-stop');
+    const btnStart = document.getElementById('btn-start');
+
+    function reinit() {
+      if (clouds) clouds.destroy();
+      currentOptions = {
+        canvas: document.querySelector('#background-clouds'),
+        seed: seedInput.value || 'my-site',
+        speed: parseFloat(speedInput.value),
+        opacity: parseFloat(opacityInput.value)
+      };
+      sizeCanvasToViewport(currentOptions.canvas);
+      clouds = createCloudBackground(currentOptions);
+      if (clouds && typeof clouds.resize === 'function') clouds.resize();
+    }
+
+    speedInput.addEventListener('input', () => {
+      speedVal.textContent = speedInput.value;
+      reinit();
+    });
+
+    opacityInput.addEventListener('input', () => {
+      opacityVal.textContent = opacityInput.value;
+      reinit();
+    });
+
+    seedInput.addEventListener('change', () => {
+      if (clouds && typeof clouds.setSeed === 'function') {
+        clouds.setSeed(seedInput.value);
+      } else {
+        reinit();
+      }
+    });
+
+    btnStop.addEventListener('click', () => clouds && clouds.stop());
+    btnStart.addEventListener('click', () => clouds && clouds.start());
+
+    window.addEventListener('resize', () => {
+      if (clouds && typeof clouds.resize === 'function') clouds.resize();
+    });
+  }
+
+  init();
+</script>
+
+</body>
+</html>

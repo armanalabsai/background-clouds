@@ -2,6 +2,8 @@
 
 `background-clouds` adds a lightweight, animated low-poly cloud bank behind a website. It uses a single canvas, has no runtime dependencies, pauses motion when the user prefers reduced motion, and exposes lifecycle methods for single-page apps.
 
+![Animated low-poly cloud background](./background-clouds.png)
+
 ## Install
 
 ```sh

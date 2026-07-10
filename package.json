@@ -10,7 +10,7 @@
       "default": "./src/index.js"
     }
   },
-  "files": ["src", "README.md", "LICENSE"],
+  "files": ["src", "README.md", "LICENSE", "background-clouds.png"],
   "scripts": {
     "test": "node --test",
     "check": "node --check src/index.js"

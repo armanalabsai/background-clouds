@@ -2,7 +2,7 @@
 
 `background-clouds` adds a lightweight, animated low-poly cloud bank behind a website. It uses a single canvas, has no runtime dependencies, pauses motion when the user prefers reduced motion, and exposes lifecycle methods for single-page apps.
 
-![Animated low-poly cloud background](./background-clouds.png)
+![Animated low-poly cloud background](https://raw.githubusercontent.com/paradise-runner/background-clouds/refs/heads/main/background-clouds.png)
 
 ## Install
 

@@ -1,6 +1,6 @@
 {
   "name": "background-clouds",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A lightweight, low-poly animated cloud background for the browser.",
   "type": "module",
   "module": "./src/index.js",

@@ -1,5 +1,7 @@
 # background-clouds
 
+[![ARL check](https://arlcoin.io/api/v1/verifications/0xb2566747a722e9cbe97bf74eb358d37da5fd1b961615b14396b101b023023adb/badge.svg)](https://arlcoin.io/verify/?id=0xb2566747a722e9cbe97bf74eb358d37da5fd1b961615b14396b101b023023adb)
+
 `background-clouds` adds a lightweight, animated low-poly cloud bank behind a website. It uses a single canvas, has no runtime dependencies, pauses motion when the user prefers reduced motion, and exposes lifecycle methods for single-page apps.
 
 ![Animated low-poly cloud background](https://raw.githubusercontent.com/paradise-runner/background-clouds/refs/heads/main/background-clouds.png)
